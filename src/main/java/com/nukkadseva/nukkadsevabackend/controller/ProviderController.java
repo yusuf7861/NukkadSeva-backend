@@ -55,17 +55,12 @@ public class ProviderController {
 
     @GetMapping("/profile")
     public ResponseEntity<?> getProfile() {
-        try {
-            Authentication authentication = org.springframework.security.core.context.SecurityContextHolder
-                    .getContext().getAuthentication();
-            String email = authentication.getName();
-            com.nukkadseva.nukkadsevabackend.dto.response.ProviderProfileResponseDto provider = providerService
-                    .getProviderByEmail(email);
-            return new ResponseEntity<>(provider, HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>(Map.of("message", "Failed to fetch profile: " + e.getMessage()),
-                    HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+        Authentication authentication = org.springframework.security.core.context.SecurityContextHolder
+                .getContext().getAuthentication();
+        String email = authentication.getName();
+        com.nukkadseva.nukkadsevabackend.dto.response.ProviderProfileResponseDto provider = providerService
+                .getProviderByEmail(email);
+        return new ResponseEntity<>(provider, HttpStatus.OK);
     }
 
     @GetMapping("/dashboard")
